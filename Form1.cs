@@ -26,7 +26,88 @@ namespace Calculator
 
         private void equal_Click(object sender, EventArgs e)
         {
+            try
+            {
+                string question = tbOut.Text;
+                for(int i = 0; i < question.Length; i++)
+                {
+                    if (question[i] == 's' && question[i + 1] == 'q' && question[i + 2] == 'r' && question[i + 3] == 't')
+                    {
 
+                        string character = question.Substring(i + 4);
+                        string num = "";
+                        if(character[0] == '(')
+                        {
+                            int count = 1;
+                            for (int j = 1; j < character.Length; j++)
+                            {
+                                if (character[j] == '(')
+                                {
+                                    count++;
+                                }
+                                else if (character[j] == ')')
+                                {
+                                    count--;
+                                }
+                                if (count == 0)
+                                {
+                                    num = character.Substring(1, j - 1);
+                                    break;
+                                }
+                            }
+                        }
+
+                        tbOut.Text = tbOut.Text.Replace("sqrt(" + num + ")", Math.Sqrt(Convert.ToDouble(num)).ToString());
+                    }
+                }
+
+                for (int i = 0; i < question.Length; i++)
+                {
+                    if (question[i] == '^')
+                    {
+                        string X = question.Substring(0, i);
+                        string Y = question.Substring(i + 1);
+
+                        if (X.EndsWith(")"))
+                        {
+                            int bracket = X.LastIndexOf("(");
+                            X = X.Substring(bracket);
+                        }
+                        else
+                        {
+                            for (int j = X.Length - 1; j >= 0; j--)
+                            {
+                                if (X[j] == '+' || X[j] == '-' || X[j] == '*' || X[j] == '/')
+                                {
+                                    X = X.Substring(j + 1);
+                                    break;
+                                }
+                            }
+                        }
+
+                        for (int j = 0; j < Y.Length; j++)
+                        {
+                            if (Y[j] == '+' || Y[j] == '-' || Y[j] == '*' || Y[j] == '/')
+                            {
+                                Y = Y.Substring(0, j);
+                                break;
+                            }
+                        }
+
+                        double baseNumber = Convert.ToDouble(new DataTable().Compute(X, null));
+                        double powerNumber = Convert.ToDouble(Y);
+                        string answer = Math.Pow(baseNumber, powerNumber).ToString();
+                        tbOut.Text = tbOut.Text.Replace(X + "^" + Y, answer);
+                    }
+                }
+
+                double result = Convert.ToDouble(new DataTable().Compute(tbOut.Text, null));
+                tbOut.Text = result.ToString();
+            }
+            catch
+            {
+                tbOut.Text = "Syntax error";
+            }
         }
 
         private void seven_Click(object sender, EventArgs e)
@@ -127,8 +208,12 @@ namespace Calculator
 
         private void DEL_Click(object sender, EventArgs e)
         {
-            string output = tbOut.Text;
-            tbOut.Text = output.Remove(output.Length - 1, 1);
+            if(tbOut.Text.Length > 0)
+            {
+                string output = tbOut.Text;
+                tbOut.Text = output.Remove(output.Length - 1, 1);
+            }
+            
             
         }
 
