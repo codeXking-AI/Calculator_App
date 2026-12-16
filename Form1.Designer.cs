@@ -55,9 +55,11 @@
             // 
             // tbOut
             // 
-            this.tbOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.tbOut.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.tbOut.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tbOut.Enabled = false;
-            this.tbOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbOut.ForeColor = System.Drawing.Color.Black;
             this.tbOut.Location = new System.Drawing.Point(39, 48);
             this.tbOut.Multiline = true;
             this.tbOut.Name = "tbOut";

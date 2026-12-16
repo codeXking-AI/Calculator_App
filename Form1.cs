@@ -57,7 +57,11 @@ namespace Calculator
                             }
                         }
 
-                        tbOut.Text = tbOut.Text.Replace("sqrt(" + num + ")", Math.Sqrt(Convert.ToDouble(num)).ToString());
+                        tbOut.Text = tbOut.Text.Replace("sqrt(" + num + ")", Math.Sqrt(Convert.ToDouble(new DataTable().Compute(num, null))).ToString());
+                        
+
+                        question = tbOut.Text;   // refresh the copy
+                        i = -1;                  // start again from the beginning
                     }
                 }
 
@@ -98,6 +102,9 @@ namespace Calculator
                         double powerNumber = Convert.ToDouble(Y);
                         string answer = Math.Pow(baseNumber, powerNumber).ToString();
                         tbOut.Text = tbOut.Text.Replace(X + "^" + Y, answer);
+
+                        question = tbOut.Text;   // NEW: refresh the copy
+                        i = -1;                  // NEW: start the loop again from the beginning
                     }
                 }
 
